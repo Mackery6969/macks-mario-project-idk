@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BlockContent" format=3 uid="uid://co5fapt0nv2cq"]
+
+[ext_resource type="Script" uid="uid://b2o1f5xqxxujh" path="res://Scripts/BlockContent.gd" id="1_t5xc8"]
+[ext_resource type="PackedScene" uid="uid://byowk44nnb5kn" path="res://Scenes/Mushroom.tscn" id="2_17c3k"]
+
+[resource]
+script = ExtResource("1_t5xc8")
+spawn_scene = ExtResource("2_17c3k")
+metadata/_custom_type_script = "uid://b2o1f5xqxxujh"

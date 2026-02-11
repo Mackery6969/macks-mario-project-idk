@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://byowk44nnb5kn"]
+
+[ext_resource type="PackedScene" uid="uid://fr6sd3e8dqmu" path="res://Scenes/Collectable.tscn" id="1_yy5cp"]
+[ext_resource type="Script" uid="uid://d1j27d8k3oo3q" path="res://Scripts/Mushroom.gd" id="2_1cv8f"]
+[ext_resource type="Texture2D" uid="uid://b1gxoqaw4y6nd" path="res://Sprites/mushroom.png" id="3_smnd8"]
+
+[sub_resource type="Animation" id="Animation_yy5cp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1cv8f"]
+resource_name = "popup"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 16), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_smnd8"]
+_data = {
+&"RESET": SubResource("Animation_yy5cp"),
+&"popup": SubResource("Animation_1cv8f")
+}
+
+[node name="Mushroom" unique_id=481685741 instance=ExtResource("1_yy5cp")]
+collision_mask = 3
+script = ExtResource("2_1cv8f")
+type = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="0" unique_id=1544947168]
+texture = ExtResource("3_smnd8")
+
+[node name="WallRay" type="RayCast2D" parent="." index="2" unique_id=1659739584]
+target_position = Vector2(10, 0)
+
+[node name="FloorRay" type="RayCast2D" parent="." index="3" unique_id=1152670114]
+target_position = Vector2(0, 12)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="4" unique_id=1363489473]
+libraries/ = SubResource("AnimationLibrary_smnd8")
+
+[node name="Timer" type="Timer" parent="." index="5" unique_id=143103391]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="collected" from="." to="." method="_on_collected"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

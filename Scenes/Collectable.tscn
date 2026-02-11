@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://fr6sd3e8dqmu"]
+
+[ext_resource type="Script" uid="uid://nxtrfajkry17" path="res://Scripts/Collectable.gd" id="1_5d6ol"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wfkby"]
+size = Vector2(16, 16)
+
+[node name="Collectable" type="Area2D" unique_id=481685741]
+z_index = 1
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_5d6ol")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=714901507]
+shape = SubResource("RectangleShape2D_wfkby")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

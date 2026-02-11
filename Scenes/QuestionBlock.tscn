@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://c334w0ankpggu"]
+
+[ext_resource type="Script" uid="uid://dssldniahkvv8" path="res://Scripts/QuestionBlock.gd" id="1_rtuhy"]
+[ext_resource type="PackedScene" uid="uid://dvvi0oxwmdn1e" path="res://Scenes/EmptyBlock.tscn" id="2_ops5j"]
+[ext_resource type="Resource" uid="uid://bomyce05gv747" path="res://Resources/Coin.tres" id="3_ops5j"]
+[ext_resource type="Texture2D" uid="uid://cd04xefdxqwd2" path="res://Sprites/tileset3.png" id="3_wnoxw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ops5j"]
+atlas = ExtResource("3_wnoxw")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aniwg"]
+atlas = ExtResource("3_wnoxw")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ykwri"]
+atlas = ExtResource("3_wnoxw")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3baum"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ops5j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aniwg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ykwri")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mgffc"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5n2ye"]
+size = Vector2(16, 2)
+
+[sub_resource type="Animation" id="Animation_5n2ye"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6ci6a"]
+resource_name = "bump"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -2), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3baum"]
+_data = {
+&"RESET": SubResource("Animation_5n2ye"),
+&"bump": SubResource("Animation_6ci6a")
+}
+
+[node name="QuestionBlock" type="StaticBody2D" unique_id=386781204]
+z_index = 2
+script = ExtResource("1_rtuhy")
+emptyblock = ExtResource("2_ops5j")
+contents = ExtResource("3_ops5j")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=87064309]
+sprite_frames = SubResource("SpriteFrames_3baum")
+autoplay = "default"
+frame_progress = 0.3758708
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=597210974]
+shape = SubResource("RectangleShape2D_mgffc")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1876742017]
+position = Vector2(0, 8)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=218668248]
+shape = SubResource("RectangleShape2D_5n2ye")
+
+[node name="DeletionTimer" type="Timer" parent="." unique_id=742564558]
+wait_time = 0.4
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1457351202]
+libraries/ = SubResource("AnimationLibrary_3baum")
+autoplay = &"RESET"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="DeletionTimer" to="." method="_on_deletion_timer_timeout"]

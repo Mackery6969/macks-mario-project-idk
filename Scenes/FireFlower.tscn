@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://bxvvunodwok6m"]
+
+[ext_resource type="PackedScene" uid="uid://fr6sd3e8dqmu" path="res://Scenes/Collectable.tscn" id="1_phk2w"]
+[ext_resource type="Script" uid="uid://c3tvgrcnhqs0r" path="res://Scripts/FireFlower.gd" id="2_deqwc"]
+[ext_resource type="Texture2D" uid="uid://x51lgjnhyol7" path="res://Sprites/fireflower.png" id="3_oc02s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21f4j"]
+atlas = ExtResource("3_oc02s")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_734px"]
+atlas = ExtResource("3_oc02s")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nckhv"]
+atlas = ExtResource("3_oc02s")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1uef"]
+atlas = ExtResource("3_oc02s")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qsi2j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21f4j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_734px")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nckhv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1uef")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="Animation" id="Animation_yy5cp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1cv8f"]
+resource_name = "popup"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 16), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rxnh1"]
+_data = {
+&"RESET": SubResource("Animation_yy5cp"),
+&"popup": SubResource("Animation_1cv8f")
+}
+
+[node name="Fire Flower" unique_id=481685741 instance=ExtResource("1_phk2w")]
+script = ExtResource("2_deqwc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="1" unique_id=265251061]
+sprite_frames = SubResource("SpriteFrames_qsi2j")
+animation = &"idle"
+frame_progress = 0.19186169
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2" unique_id=546539206]
+libraries/ = SubResource("AnimationLibrary_rxnh1")
+
+[node name="Timer" type="Timer" parent="." index="3" unique_id=892154244]
+wait_time = 0.5
+one_shot = true

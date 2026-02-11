@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dvvi0oxwmdn1e"]
+
+[ext_resource type="Texture2D" uid="uid://bfymyhyj7kins" path="res://Sprites/tileset0.png" id="1_u1ffo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wr3i"]
+atlas = ExtResource("1_u1ffo")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ai3h1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2wr3i")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gom32"]
+size = Vector2(16, 16)
+
+[node name="EmptyBlock" type="StaticBody2D" unique_id=769957889]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1021152571]
+z_index = 2
+sprite_frames = SubResource("SpriteFrames_ai3h1")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1469169223]
+shape = SubResource("RectangleShape2D_gom32")

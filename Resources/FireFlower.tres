@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FireFlowerContent" format=3 uid="uid://l6p6q7w7fcdi"]
+
+[ext_resource type="Script" uid="uid://ceuhb7sub48tm" path="res://Scripts/FireflowerContent.gd" id="1_k0ggj"]
+[ext_resource type="PackedScene" uid="uid://bxvvunodwok6m" path="res://Scenes/FireFlower.tscn" id="1_l11o2"]
+[ext_resource type="PackedScene" uid="uid://byowk44nnb5kn" path="res://Scenes/Mushroom.tscn" id="2_8aelw"]
+
+[resource]
+script = ExtResource("1_k0ggj")
+mushroomScene = ExtResource("2_8aelw")
+flowerScene = ExtResource("1_l11o2")
+metadata/_custom_type_script = "uid://ceuhb7sub48tm"

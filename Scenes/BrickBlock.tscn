@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://cpxp6yaesyign"]
+
+[ext_resource type="Script" uid="uid://c2eudxwqki2ly" path="res://Scripts/BrickBlock.gd" id="1_5n2ye"]
+[ext_resource type="Texture2D" uid="uid://bfymyhyj7kins" path="res://Sprites/tileset0.png" id="1_42xpv"]
+[ext_resource type="PackedScene" uid="uid://dvvi0oxwmdn1e" path="res://Scenes/EmptyBlock.tscn" id="2_6ci6a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5n2ye"]
+atlas = ExtResource("1_42xpv")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ci6a"]
+atlas = ExtResource("1_42xpv")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3baum"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5n2ye")
+}],
+"loop": true,
+"name": &"bottom",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ci6a")
+}],
+"loop": true,
+"name": &"top",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mgffc"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5n2ye"]
+size = Vector2(16, 2)
+
+[sub_resource type="Animation" id="Animation_5n2ye"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6ci6a"]
+resource_name = "bump"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -2), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3baum"]
+_data = {
+&"RESET": SubResource("Animation_5n2ye"),
+&"bump": SubResource("Animation_6ci6a")
+}
+
+[node name="BrickBlock" type="StaticBody2D" unique_id=386781204]
+z_index = 2
+script = ExtResource("1_5n2ye")
+emptyblock = ExtResource("2_6ci6a")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=87064309]
+sprite_frames = SubResource("SpriteFrames_3baum")
+animation = &"top"
+autoplay = "top"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=597210974]
+visible = false
+shape = SubResource("RectangleShape2D_mgffc")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1876742017]
+visible = false
+position = Vector2(0, 8)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=218668248]
+shape = SubResource("RectangleShape2D_5n2ye")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1457351202]
+libraries/ = SubResource("AnimationLibrary_3baum")
+autoplay = &"RESET"
+
+[node name="DeletionTimer" type="Timer" parent="." unique_id=1015976151]
+wait_time = 0.4
+one_shot = true
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="DeletionTimer" to="." method="_on_deletion_timer_timeout"]

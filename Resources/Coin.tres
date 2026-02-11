@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CoinContent" format=3 uid="uid://bomyce05gv747"]
+
+[ext_resource type="Script" uid="uid://b8tcarnwbrafe" path="res://Scripts/CoinContent.gd" id="1_4a7oc"]
+[ext_resource type="PackedScene" uid="uid://ckr1pclmuu3p7" path="res://Scenes/Coin.tscn" id="2_rpouv"]
+
+[resource]
+script = ExtResource("1_4a7oc")
+spawn_scene = ExtResource("2_rpouv")
+metadata/_custom_type_script = "uid://b8tcarnwbrafe"
